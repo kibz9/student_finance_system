@@ -1,0 +1,157 @@
+/* GENERAL */
+.neon-body {
+  background: #020b1a;
+  font-family: Poppins, Arial, sans-serif;
+  color: #fff;
+  padding: 40px;
+}
+
+/* AUTH UI */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.neon-card {
+  background: rgba(0, 20, 60, 0.6);
+  padding: 30px;
+  width: 360px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #00aaff, 0 0 40px #0066ff inset;
+  backdrop-filter: blur(10px);
+}
+
+.app-title {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #00aaff;
+  color: #00aaff;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #00aaff;
+  color: #000;
+}
+
+.form {
+  display: none;
+}
+
+.form.active {
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 6px;
+  border: none;
+  background: #001737;
+  color: white;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #00aaff;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #0088dd;
+}
+
+/* DASHBOARD */
+.hidden {
+  display: none;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.card {
+  width: 350px;
+  padding: 25px;
+}
+
+.transaction-item {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.delete-btn {
+  background: #ff0033;
+  padding: 5px 8px;
+  border: none;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+/* QUICK ADD SECTION FIX */
+.quick-add {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.quick-add form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: rgba(0, 255, 255, 0.08);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    width: 80%;      /* Makes it wide and centered */
+}
+
+/* Uniform input sizes */
+.quick-add input,
+.quick-add select {
+    padding: 10px;
+    width: 200px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* Add button style */
+.quick-add button {
+    padding: 10px 20px;
+    background: cyan;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}

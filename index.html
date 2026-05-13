@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Finance System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="neon-body">
+
+  <!-- MESSAGE BOX (SUCCESS / ERROR) -->
+  <div id="message" style="text-align:center; margin-top:15px; font-size:16px;"></div>
+
+  <!-- LOGIN / SIGNUP SCREEN -->
+  <div id="auth-screen" class="auth-container">
+    <div class="auth-box neon-card">
+      <h2 class="app-title">💰 Student Finance System</h2>
+
+      <div class="tabs">
+        <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+        <button id="signupTab" onclick="showSignup()">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="form active" action="login_process.php" method="POST">
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" class="form" action="signup.php" method="POST">
+        <input name="fullname" type="text" placeholder="Full Name" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button type="submit">Create Account</button>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById("loginForm").classList.add("active");
+      document.getElementById("signupForm").classList.remove("active");
+      document.getElementById("loginTab").classList.add("active");
+      document.getElementById("signupTab").classList.remove("active");
+    }
+
+    function showSignup() {
+      document.getElementById("signupForm").classList.add("active");
+      document.getElementById("loginForm").classList.remove("active");
+      document.getElementById("signupTab").classList.add("active");
+      document.getElementById("loginTab").classList.remove("active");
+    }
+
+    // Handle success & error messages from signup.php or login_process.php
+    const params = new URLSearchParams(window.location.search);
+    const messageBox = document.getElementById("message");
+
+    if (params.has("signup_success")) {
+      messageBox.innerHTML = "<p style='color:green; font-weight:bold;'>" + params.get("signup_success") + "</p>";
+      showLogin(); // Go to login tab automatically after successful signup
+    }
+
+    if (params.has("signup_error")) {
+      messageBox.innerHTML = "<p style='color:red; font-weight:bold;'>" + params.get("signup_error") + "</p>";
+      showSignup(); // Show signup tab if error happened during signup
+    }
+
+    if (params.has("login_error")) {
+      messageBox.innerHTML = "<p style='color:red; font-weight:bold;'>" + params.get("login_error") + "</p>";
+      showLogin(); // Stay on login tab
+    }
+  </script>
+
+</body>
+</html>
